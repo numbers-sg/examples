@@ -1,0 +1,29 @@
+name: Haystack example
+
+on:
+  push:
+    paths: ["haystack/**", ".github/workflows/haystack.yml"]
+  pull_request:
+    paths: ["haystack/**"]
+  schedule:
+    - cron: "17 2 * * 1"   # every Monday, so a new Haystack release can't break it unnoticed
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: haystack
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Call the tools against the live server, no key
+        run: python tools_demo.py
+      - name: Build the agent (no model call)
+        env:
+          OPENAI_API_KEY: sk-not-used-build-only
+        run: python agent.py --build-only

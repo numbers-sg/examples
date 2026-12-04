@@ -41,6 +41,12 @@ import pandas as pd
 tbills = pd.read_csv("https://raw.githubusercontent.com/numbers-sg/data/main/datasets/tbill-auctions/tbill-auctions.csv")
 ```
 
+## AI agents
+
+- **LangChain:** [`langchain-numbers-sg`](https://numbers.sg/developers/langchain/), eight tested tools (`pip install -U langchain-numbers-sg`).
+- **Haystack:** [`haystack/`](haystack/) connects a Haystack agent to the same eight tools through the MCP server, tested every week.
+- **Any MCP client** (Claude, Cursor and others): `https://numbers.sg/api/mcp`, no key.
+
 ## Credit
 
 Data: [Numbers.sg](https://numbers.sg/), CC BY 4.0, with the publisher named in each dataset's README (for example, "Source: Monetary Authority of Singapore, compiled by Numbers.sg"). Cite the archive: [doi.org/10.5281/zenodo.24576628](https://doi.org/10.5281/zenodo.24576628).
