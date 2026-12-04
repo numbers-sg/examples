@@ -76,7 +76,7 @@ A GitHub Actions run installs the newest `mcp-haystack`, calls the tools against
 ## Good to know
 
 - **Rate limit:** 60 requests per 10 seconds per address, shared with the [REST API](https://numbers.sg/developers/).
-- **Errors come back as text the model can read**, for example an unknown dataset id points to `list_datasets`.
+- **Errors tell the model what to do next.** Inside an `Agent`, Haystack hands a failed tool call back to the model as text by default, and ours say how to recover: an unknown dataset id, for example, points to `list_datasets`. Called directly, a failed tool raises `ToolInvocationError`.
 - **Not financial advice:** general information from official sources.
 - **Using LangChain instead?** There's a tested package: [`langchain-numbers-sg`](https://numbers.sg/developers/langchain/).
 
